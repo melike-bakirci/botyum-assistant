@@ -525,8 +525,7 @@
 }
 
 .microphone-dropdown,
-.speaker-dropdown,
-.language-dropdown {
+.speaker-dropdown {
     position: absolute;
     bottom: 100%;
     right: 0;
@@ -537,6 +536,21 @@
     min-width: 180px;
     z-index: 1000;
     margin-bottom: 8px;
+    animation: dropdownFadeIn 0.2s ease-out;
+}
+
+/* Language dropdown - header'da butonun altında görünsün */
+.language-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #40414f;
+    border: 1px solid #565869;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    min-width: 180px;
+    z-index: 1000;
+    margin-top: 8px;
     animation: dropdownFadeIn 0.2s ease-out;
 }
 

@@ -1066,7 +1066,7 @@ function WorkAssistant() {
                                         setShowLanguageDropdown(false)
                                     }}
                                 >
-                                    <span>🇹🇷 {t('language.turkish')}</span>
+                                    <span>🇹🇷 TR</span>
                                     {currentLanguage === 'tr' && <span className="check">✓</span>}
                                 </div>
                                 <div
@@ -1076,7 +1076,7 @@ function WorkAssistant() {
                                         setShowLanguageDropdown(false)
                                     }}
                                 >
-                                    <span>🇬🇧 {t('language.english')}</span>
+                                    <span>🇺🇸 EN</span>
                                     {currentLanguage === 'en' && <span className="check">✓</span>}
                                 </div>
                             </div>
