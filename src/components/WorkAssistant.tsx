@@ -2,11 +2,11 @@ import React, { useState, useRef, useEffect, useCallback } from 'react'
 import './WorkAssistant.css'
 import { useLanguage } from '../contexts/LanguageContext'
 import {
-    getDefaultAzureOpenAIConfig,
-    checkAzureOpenAIConfig,
-    callAzureOpenAIStream,
+    getDefaultOpenAIConfig,
+    checkOpenAIConfig,
+    callOpenAIStream,
     type ChatMessage
-} from '../services/azureOpenAIService'
+} from '../services/openAIService'
 
 // Web Speech API tip tanımları
 declare global {
@@ -137,28 +137,27 @@ function WorkAssistant() {
             return JSON.parse(savedSettings)
         }
         return {
-            model: 'gpt-4.1-mini',
+            model: 'gpt-4o-mini',
             systemMessage: 'Sen yardımcı bir AI asistanısın.',
             temperature: parseFloat(import.meta.env.VITE_OPENAI_TEMPERATURE || '0.7'),
             maxTokens: parseInt(import.meta.env.VITE_OPENAI_MAX_TOKENS || '1000')
         }
     })
 
-    // Azure OpenAI konfigürasyonunu kontrol et
+    // OpenAI konfigürasyonunu kontrol et
     useEffect(() => {
-        const config = getDefaultAzureOpenAIConfig()
-        const checkResult = checkAzureOpenAIConfig()
+        const config = getDefaultOpenAIConfig()
+        const checkResult = checkOpenAIConfig()
 
-        console.log('Azure OpenAI Config check:', {
+        console.log('OpenAI Config check:', {
             apiKeyExists: !!config.apiKey,
             apiKeyLength: config.apiKey?.length || 0,
-            endpointExists: !!config.endpoint,
-            endpointLength: config.endpoint?.length || 0,
+            model: config.model,
             isValid: checkResult.isValid
         })
 
         if (!checkResult.isValid) {
-            console.warn('Azure OpenAI konfigürasyonu geçersiz:', checkResult.error)
+            console.warn('OpenAI konfigürasyonu geçersiz:', checkResult.error)
         }
     }, [])
 
@@ -776,7 +775,7 @@ function WorkAssistant() {
 
     const resetSettings = () => {
         const defaultSettings = {
-            model: 'gpt-4.1-mini',
+            model: 'gpt-4o-mini',
             systemMessage: 'Sen yardımcı bir AI asistanısın.',
             temperature: parseFloat(import.meta.env.VITE_OPENAI_TEMPERATURE || '0.7'),
             maxTokens: parseInt(import.meta.env.VITE_OPENAI_MAX_TOKENS || '1000')
@@ -904,11 +903,11 @@ function WorkAssistant() {
         const messageToSend = customMessage || inputValue.trim() || transcript.trim()
         if (!messageToSend) return
 
-        const checkResult = checkAzureOpenAIConfig()
+        const checkResult = checkOpenAIConfig()
         if (!checkResult.isValid) {
             const errorMessage: Message = {
                 id: Date.now().toString(),
-                content: checkResult.error || 'Azure OpenAI konfigürasyonu geçersiz.',
+                content: checkResult.error || 'OpenAI konfigürasyonu geçersiz.',
                 isUser: false,
                 timestamp: new Date()
             }
@@ -939,7 +938,7 @@ function WorkAssistant() {
         setMessages(prev => [...prev, aiMessage])
 
         try {
-            const config = getDefaultAzureOpenAIConfig()
+            const config = getDefaultOpenAIConfig()
             const chatMessages: ChatMessage[] = [
                 {
                     role: 'system',
@@ -954,7 +953,7 @@ function WorkAssistant() {
             let fullResponse = ''
             let sentenceBuffer = ''
 
-            await callAzureOpenAIStream(
+            await callOpenAIStream(
                 config,
                 {
                     messages: chatMessages,
@@ -962,7 +961,7 @@ function WorkAssistant() {
                     temperature: settings.temperature,
                     stream: true
                 },
-                (content) => {
+                (content: string) => {
                     fullResponse += content
                     sentenceBuffer += content
 
@@ -997,17 +996,17 @@ function WorkAssistant() {
 
             saveToHistory(messageToSend, fullResponse)
         } catch (error) {
-            console.error('Azure OpenAI API Error:', error)
+            console.error('OpenAI API Error:', error)
 
             let errorContent = t('workAssistant.errors.apiError')
 
             if (error instanceof Error) {
                 if (error.message.includes('401')) {
-                    errorContent = 'Azure OpenAI API anahtarı geçersiz veya eksik. Lütfen .env dosyasında VITE_AZ_GPT41MINI_API_KEY değerini kontrol edin.'
+                    errorContent = 'OpenAI API anahtarı geçersiz veya eksik. Lütfen .env dosyasında VITE_OPENAI_API_KEY değerini kontrol edin.'
                 } else if (error.message.includes('429')) {
                     errorContent = 'API istek limiti aşıldı. Lütfen bir süre bekleyip tekrar deneyin.'
                 } else if (error.message.includes('500')) {
-                    errorContent = 'Azure OpenAI sunucu hatası. Lütfen daha sonra tekrar deneyin.'
+                    errorContent = 'OpenAI sunucu hatası. Lütfen daha sonra tekrar deneyin.'
                 } else if (error.message.includes('network')) {
                     errorContent = 'Ağ bağlantı hatası. İnternet bağlantınızı kontrol edin.'
                 } else {
@@ -1328,19 +1327,18 @@ function WorkAssistant() {
                         <div className="modal-body">
                             {/* API Key Status */}
                             <div className="setting-group">
-                                <label>Azure OpenAI API Durumu:</label>
+                                <label>OpenAI API Durumu:</label>
                                 <div className="api-status">
                                     {(() => {
-                                        const checkResult = checkAzureOpenAIConfig()
+                                        const checkResult = checkOpenAIConfig()
                                         if (!checkResult.isValid) {
                                             return (
                                                 <div className="api-status-error">
                                                     <span className="status-icon">❌</span>
-                                                    <span>Azure OpenAI konfigürasyonu geçersiz</span>
+                                                    <span>OpenAI konfigürasyonu geçersiz</span>
                                                     <div className="api-help">
-                                                        <p>Lütfen .env dosyası oluşturun ve şu satırları ekleyin:</p>
-                                                        <code>VITE_AZ_GPT41MINI_API_KEY=your-azure-api-key-here</code>
-                                                        <code>VITE_AZ_GPT41MINI_API_ENDPOINT=your-azure-endpoint-here</code>
+                                                        <p>Lütfen .env dosyası oluşturun ve şu satırı ekleyin:</p>
+                                                        <code>VITE_OPENAI_API_KEY=your-openai-api-key-here</code>
                                                     </div>
                                                 </div>
                                             )
@@ -1348,7 +1346,7 @@ function WorkAssistant() {
                                             return (
                                                 <div className="api-status-success">
                                                     <span className="status-icon">✅</span>
-                                                    <span>Azure OpenAI yapılandırıldı</span>
+                                                    <span>OpenAI yapılandırıldı</span>
                                                 </div>
                                             )
                                         }
@@ -1363,7 +1361,10 @@ function WorkAssistant() {
                                     value={settings.model}
                                     onChange={(e) => setSettings(prev => ({ ...prev, model: e.target.value }))}
                                 >
-                                    <option value="gpt-4.1-mini">GPT-4.1 Mini (Azure)</option>
+                                    <option value="gpt-4o-mini">GPT-4o Mini</option>
+                                    <option value="gpt-4o">GPT-4o</option>
+                                    <option value="gpt-4-turbo">GPT-4 Turbo</option>
+                                    <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
                                 </select>
                             </div>
 

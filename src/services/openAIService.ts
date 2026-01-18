@@ -1,7 +1,6 @@
-// Azure OpenAI API servisi
-export interface AzureOpenAIConfig {
+// OpenAI API servisi
+export interface OpenAIConfig {
     apiKey: string;
-    endpoint: string;
     model: string;
     maxTokens?: number;
     temperature?: number;
@@ -27,24 +26,25 @@ export interface ChatCompletionResponse {
     }>;
 }
 
-// Azure OpenAI API çağrısı yapan fonksiyon
-export async function callAzureOpenAI(
-    config: AzureOpenAIConfig,
+// OpenAI API çağrısı yapan fonksiyon
+export async function callOpenAI(
+    config: OpenAIConfig,
     request: ChatCompletionRequest
 ): Promise<ChatCompletionResponse> {
-    const { apiKey, endpoint, maxTokens = 1000, temperature = 0.7 } = config;
+    const { apiKey, model, maxTokens = 1000, temperature = 0.7 } = config;
 
-    if (!apiKey || !endpoint) {
-        throw new Error('Azure OpenAI API anahtarı veya endpoint bulunamadı');
+    if (!apiKey) {
+        throw new Error('OpenAI API anahtarı bulunamadı');
     }
 
-    const response = await fetch(endpoint, {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'api-key': apiKey
+            'Authorization': `Bearer ${apiKey}`
         },
         body: JSON.stringify({
+            model: model,
             messages: request.messages,
             max_tokens: request.max_tokens || maxTokens,
             temperature: request.temperature || temperature,
@@ -54,31 +54,32 @@ export async function callAzureOpenAI(
 
     if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(`Azure OpenAI API hatası: ${response.status} - ${errorText}`);
+        throw new Error(`OpenAI API hatası: ${response.status} - ${errorText}`);
     }
 
     return await response.json();
 }
 
 // Streaming yanıt için fonksiyon
-export async function callAzureOpenAIStream(
-    config: AzureOpenAIConfig,
+export async function callOpenAIStream(
+    config: OpenAIConfig,
     request: ChatCompletionRequest,
     onChunk: (content: string) => void
 ): Promise<void> {
-    const { apiKey, endpoint, maxTokens = 1000, temperature = 0.7 } = config;
+    const { apiKey, model, maxTokens = 1000, temperature = 0.7 } = config;
 
-    if (!apiKey || !endpoint) {
-        throw new Error('Azure OpenAI API anahtarı veya endpoint bulunamadı');
+    if (!apiKey) {
+        throw new Error('OpenAI API anahtarı bulunamadı');
     }
 
-    const response = await fetch(endpoint, {
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
-            'api-key': apiKey
+            'Authorization': `Bearer ${apiKey}`
         },
         body: JSON.stringify({
+            model: model,
             messages: request.messages,
             max_tokens: request.max_tokens || maxTokens,
             temperature: request.temperature || temperature,
@@ -88,7 +89,7 @@ export async function callAzureOpenAIStream(
 
     if (!response.ok) {
         const errorText = await response.text();
-        throw new Error(`Azure OpenAI API hatası: ${response.status} - ${errorText}`);
+        throw new Error(`OpenAI API hatası: ${response.status} - ${errorText}`);
     }
 
     const reader = response.body?.getReader();
@@ -129,32 +130,24 @@ export async function callAzureOpenAIStream(
     }
 }
 
-// Varsayılan Azure OpenAI konfigürasyonu
-export function getDefaultAzureOpenAIConfig(): AzureOpenAIConfig {
+// Varsayılan OpenAI konfigürasyonu
+export function getDefaultOpenAIConfig(): OpenAIConfig {
     return {
-        apiKey: import.meta.env.VITE_AZ_GPT41MINI_API_KEY || '',
-        endpoint: import.meta.env.VITE_AZ_GPT41MINI_API_ENDPOINT || '',
-        model: 'gpt-4.1-mini',
+        apiKey: import.meta.env.VITE_OPENAI_API_KEY || '',
+        model: import.meta.env.VITE_OPENAI_MODEL || 'gpt-4o-mini',
         maxTokens: parseInt(import.meta.env.VITE_OPENAI_MAX_TOKENS || '1000'),
         temperature: parseFloat(import.meta.env.VITE_OPENAI_TEMPERATURE || '0.7')
     };
 }
 
 // API anahtarı kontrolü
-export function checkAzureOpenAIConfig(): { isValid: boolean; error?: string } {
-    const config = getDefaultAzureOpenAIConfig();
+export function checkOpenAIConfig(): { isValid: boolean; error?: string } {
+    const config = getDefaultOpenAIConfig();
 
-    if (!config.apiKey || config.apiKey === 'xxx' || config.apiKey.trim() === '') {
+    if (!config.apiKey || config.apiKey === 'your-openai-api-key-here' || config.apiKey.trim() === '') {
         return {
             isValid: false,
-            error: 'Azure OpenAI API anahtarı bulunamadı. Lütfen .env dosyasında VITE_AZ_GPT41MINI_API_KEY değerini ayarlayın.'
-        };
-    }
-
-    if (!config.endpoint || config.endpoint.trim() === '') {
-        return {
-            isValid: false,
-            error: 'Azure OpenAI endpoint bulunamadı. Lütfen .env dosyasında VITE_AZ_GPT41MINI_API_ENDPOINT değerini ayarlayın.'
+            error: 'OpenAI API anahtarı bulunamadı. Lütfen .env dosyasında VITE_OPENAI_API_KEY değerini ayarlayın.'
         };
     }
 
