@@ -105,6 +105,12 @@ function WorkAssistant() {
         return (savedMode as 'browser' | 'ai') || 'browser'
     })
     const [showLanguageDropdown, setShowLanguageDropdown] = useState(false)
+    const [showModeDropdown, setShowModeDropdown] = useState(false)
+    const [selectedMode, setSelectedMode] = useState<string>(() => {
+        const savedMode = localStorage.getItem('ai-assistant-selected-mode')
+        return savedMode || 'ai'
+    })
+
 
     const recognitionRef = useRef<SpeechRecognition | null>(null)
     const finalTranscriptRef = useRef('')
@@ -788,6 +794,21 @@ function WorkAssistant() {
         setIsSidebarOpen(prev => !prev)
     }, [])
 
+    const handleModeChange = (mode: string) => {
+        setSelectedMode(mode)
+        localStorage.setItem('ai-assistant-selected-mode', mode)
+        setShowModeDropdown(false)
+
+        // Yeni sohbet başlat - mesajları temizle
+        setMessages([])
+        setInputValue('')
+        setIsLoading(false)
+        setShowHistory(false)
+        setIsSidebarOpen(false)
+        setLastAiResponse('')
+    }
+
+
     const startNewChat = () => {
         setMessages([])
         setInputValue('')
@@ -1042,6 +1063,130 @@ function WorkAssistant() {
                     >
                         ☰
                     </div>
+
+                    {/* Mod seçici */}
+                    <div className="mode-dropdown-container">
+                        <button
+                            className="mode-button"
+                            onClick={() => setShowModeDropdown(!showModeDropdown)}
+                            title={t('modes.title')}
+                        >
+                            🎯 Botyum Modlar
+                        </button>
+
+                        {showModeDropdown && (
+                            <div className="mode-dropdown">
+                                <div className="dropdown-item" onClick={() => handleModeChange('ai')}>
+                                    <span>{t('modes.ai')}</span>
+                                    {selectedMode === 'ai' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('articles')}>
+                                    <span>{t('modes.articles')}</span>
+                                    {selectedMode === 'articles' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('basics')}>
+                                    <span>{t('modes.basics')}</span>
+                                    {selectedMode === 'basics' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('camera')}>
+                                    <span>{t('modes.camera')}</span>
+                                    {selectedMode === 'camera' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('contacts')}>
+                                    <span>{t('modes.contacts')}</span>
+                                    {selectedMode === 'contacts' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('discounts')}>
+                                    <span>{t('modes.discounts')}</span>
+                                    {selectedMode === 'discounts' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('edevlet')}>
+                                    <span>{t('modes.edevlet')}</span>
+                                    {selectedMode === 'edevlet' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('emails')}>
+                                    <span>{t('modes.emails')}</span>
+                                    {selectedMode === 'emails' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('files')}>
+                                    <span>{t('modes.files')}</span>
+                                    {selectedMode === 'files' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('financial')}>
+                                    <span>{t('modes.financial')}</span>
+                                    {selectedMode === 'financial' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('food')}>
+                                    <span>{t('modes.food')}</span>
+                                    {selectedMode === 'food' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('market')}>
+                                    <span>{t('modes.market')}</span>
+                                    {selectedMode === 'market' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('media')}>
+                                    <span>{t('modes.media')}</span>
+                                    {selectedMode === 'media' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('news')}>
+                                    <span>{t('modes.news')}</span>
+                                    {selectedMode === 'news' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('office')}>
+                                    <span>{t('modes.office')}</span>
+                                    {selectedMode === 'office' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('places')}>
+                                    <span>{t('modes.places')}</span>
+                                    {selectedMode === 'places' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('prayers')}>
+                                    <span>{t('modes.prayers')}</span>
+                                    {selectedMode === 'prayers' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('pricematic')}>
+                                    <span>{t('modes.pricematic')}</span>
+                                    {selectedMode === 'pricematic' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('search')}>
+                                    <span>{t('modes.search')}</span>
+                                    {selectedMode === 'search' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('services')}>
+                                    <span>{t('modes.services')}</span>
+                                    {selectedMode === 'services' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('social')}>
+                                    <span>{t('modes.social')}</span>
+                                    {selectedMode === 'social' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('translator')}>
+                                    <span>{t('modes.translator')}</span>
+                                    {selectedMode === 'translator' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('transport')}>
+                                    <span>{t('modes.transport')}</span>
+                                    {selectedMode === 'transport' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('travel')}>
+                                    <span>{t('modes.travel')}</span>
+                                    {selectedMode === 'travel' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('visual')}>
+                                    <span>{t('modes.visual')}</span>
+                                    {selectedMode === 'visual' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('whatsapp')}>
+                                    <span>{t('modes.whatsapp')}</span>
+                                    {selectedMode === 'whatsapp' && <span className="check">✓</span>}
+                                </div>
+                                <div className="dropdown-item" onClick={() => handleModeChange('work')}>
+                                    <span>{t('modes.work')}</span>
+                                    {selectedMode === 'work' && <span className="check">✓</span>}
+                                </div>
+                            </div>
+                        )}
+                    </div>
                 </div>
                 <div className="header-center">
                     <span className="app-title">{t('workAssistant.title')}</span>
@@ -1118,7 +1263,7 @@ function WorkAssistant() {
                     <div className="chat-container">
                         {messages.length === 0 ? (
                             <div className="welcome-message">
-                                <h1>{t('workAssistant.welcome.title')}</h1>
+                                <h1>Merhaba ben {t(`modes.${selectedMode}` as any)} asistanın. Sana nasıl yardımcı olabilirim?</h1>
                             </div>
                         ) : (
                             <div className="messages">
