@@ -1,0 +1,77 @@
+{
+    "workAssistant": {
+        "title": "Dijital Asistan",
+        "subtitle": "Nasıl yardımcı olabilirim?",
+        "placeholder": "Herhangi bir şey sor",
+        "listening": "🎤 Dinleniyor...",
+        "aiListening": "🎤 AI ile dinleniyor...",
+        "send": "Gönder",
+        "microphone": "Mikrofon",
+        "speaker": "Hoparlör",
+        "stopListening": "Dinlemeyi durdur",
+        "startListening": "Mikrofon ile konuş",
+        "toggleSpeaker": "Hoparlörü aç/kapat",
+        "newChat": "Yeni Sohbet",
+        "chatHistory": "Sohbet Geçmişi",
+        "menuOpen": "Menüyü Aç (Ctrl+B)",
+        "menuClose": "Menüyü Kapat (Ctrl+B)",
+        "chatSettings": "Sohbet Ayarları",
+        "sendMessage": "Mesajı gönder (Enter)",
+        "microphoneSettings": "Mikrofon ayarları",
+        "speakerSettings": "Hoparlör ayarları",
+        "replayLastResponse": "Son cevabı tekrar dinle (Ctrl+R)",
+        "speakerOn": "Hoparlörü aç (Ctrl+K)",
+        "speakerOff": "Hoparlörü kapat (Ctrl+K)",
+        "microphoneOn": "Mikrofon ile konuş (Ctrl+M)",
+        "microphoneOff": "Dinlemeyi durdur (Ctrl+M)",
+        "settings": {
+            "title": "Sohbet Ayarları",
+            "model": "OpenAI Modeli",
+            "systemMessage": "Sistem Mesajı",
+            "temperature": "Temperature",
+            "maxTokens": "Maksimum Token",
+            "reset": "Sıfırla",
+            "save": "Kaydet",
+            "cancel": "İptal",
+            "temperatureDescription": "Düşük değerler daha tutarlı, yüksek değerler daha yaratıcı yanıtlar verir",
+            "maxTokensDescription": "Yanıtın maksimum uzunluğunu belirler",
+            "systemMessagePlaceholder": "AI asistanının davranışını tanımlayan sistem mesajı..."
+        },
+        "microphone": {
+            "deviceMode": "Cihazımdan dinlesin",
+            "aiMode": "Yapay zekadan dinlesin"
+        },
+        "speaker": {
+            "deviceMode": "Cihazım okusun",
+            "aiMode": "Yapay zeka okusun"
+        },
+        "replay": "Son cevabı tekrar dinle",
+        "history": {
+            "title": "Sohbet Geçmişi",
+            "empty": "Henüz sohbet geçmişi yok",
+            "emptyDescription": "İlk sorunuzu sorduğunuzda burada görünecek",
+            "clear": "Temizle",
+            "delete": "Bu öğeyi sil",
+            "question": "Soru:",
+            "answer": "Cevap:",
+            "clearAll": "Tüm geçmişi temizle"
+        },
+        "errors": {
+            "speechNotSupported": "Bu tarayıcıda ses tanıma özelliği desteklenmiyor.",
+            "microphoneAccessDenied": "Mikrofon erişimi reddedildi. Lütfen tarayıcı ayarlarından mikrofon iznini verin.",
+            "noSpeechDetected": "Ses algılanamadı. Lütfen tekrar deneyin.",
+            "microphoneStartError": "Mikrofon başlatılamadı. Lütfen tekrar deneyin.",
+            "aiTranscriptionError": "Ses tanıma sırasında bir hata oluştu. Lütfen tekrar deneyin.",
+            "apiError": "Üzgünüm, bir hata oluştu. Lütfen tekrar deneyin.",
+            "microphoneError": "Mikrofon erişimi reddedildi veya bir hata oluştu."
+        },
+        "welcome": {
+            "title": "Nasıl yardımcı olabilirim?"
+        }
+    },
+    "language": {
+        "title": "Dil",
+        "turkish": "Türkçe",
+        "english": "English"
+    }
+}

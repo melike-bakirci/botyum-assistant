@@ -1,0 +1,77 @@
+{
+    "workAssistant": {
+        "title": "Digital Assistant",
+        "subtitle": "How can I help you?",
+        "placeholder": "Ask anything",
+        "listening": "🎤 Listening...",
+        "aiListening": "🎤 Listening with AI...",
+        "send": "Send",
+        "microphone": "Microphone",
+        "speaker": "Speaker",
+        "stopListening": "Stop listening",
+        "startListening": "Talk with microphone",
+        "toggleSpeaker": "Toggle speaker",
+        "newChat": "New Chat",
+        "chatHistory": "Chat History",
+        "menuOpen": "Open Menu (Ctrl+B)",
+        "menuClose": "Close Menu (Ctrl+B)",
+        "chatSettings": "Chat Settings",
+        "sendMessage": "Send message (Enter)",
+        "microphoneSettings": "Microphone settings",
+        "speakerSettings": "Speaker settings",
+        "replayLastResponse": "Replay last response (Ctrl+R)",
+        "speakerOn": "Turn on speaker (Ctrl+K)",
+        "speakerOff": "Turn off speaker (Ctrl+K)",
+        "microphoneOn": "Talk with microphone (Ctrl+M)",
+        "microphoneOff": "Stop listening (Ctrl+M)",
+        "settings": {
+            "title": "Chat Settings",
+            "model": "OpenAI Model",
+            "systemMessage": "System Message",
+            "temperature": "Temperature",
+            "maxTokens": "Maximum Tokens",
+            "reset": "Reset",
+            "save": "Save",
+            "cancel": "Cancel",
+            "temperatureDescription": "Lower values give more consistent responses, higher values give more creative responses",
+            "maxTokensDescription": "Determines the maximum length of the response",
+            "systemMessagePlaceholder": "System message that defines the AI assistant's behavior..."
+        },
+        "microphone": {
+            "deviceMode": "Listen from my device",
+            "aiMode": "Listen from AI"
+        },
+        "speaker": {
+            "deviceMode": "My device reads",
+            "aiMode": "AI reads"
+        },
+        "replay": "Replay last response",
+        "history": {
+            "title": "Chat History",
+            "empty": "No chat history yet",
+            "emptyDescription": "Your conversations will appear here when you start chatting",
+            "clear": "Clear",
+            "delete": "Delete this item",
+            "question": "Question:",
+            "answer": "Answer:",
+            "clearAll": "Clear all history"
+        },
+        "errors": {
+            "speechNotSupported": "Speech recognition is not supported in this browser.",
+            "microphoneAccessDenied": "Microphone access denied. Please grant microphone permission in your browser settings.",
+            "noSpeechDetected": "No speech detected. Please try again.",
+            "microphoneStartError": "Could not start microphone. Please try again.",
+            "aiTranscriptionError": "An error occurred during speech recognition. Please try again.",
+            "apiError": "Sorry, an error occurred. Please try again.",
+            "microphoneError": "Microphone access denied or an error occurred."
+        },
+        "welcome": {
+            "title": "How can I help you?"
+        }
+    },
+    "language": {
+        "title": "Language",
+        "turkish": "Türkçe",
+        "english": "English"
+    }
+}
